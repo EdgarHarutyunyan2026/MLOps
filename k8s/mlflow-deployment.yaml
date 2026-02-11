@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mlflow
+  template:
+    metadata:
+      labels:
+        app: mlflow
+    spec:
+      containers:
+      - name: mlflow
+        #image: ghcr.io/mlflow/mlflow:latest
+        image: edo1997edo/mlflow-api:v2
+        command: ["mlflow", "server"]
+        args:
+          - "--backend-store-uri"
+            #- "sqlite:///mlflow.db"
+          - "postgresql://mlflowuser:mlflowpassword@postgresql-service:5432/mlflowdb"
+          - "--default-artifact-root"
+          - "s3://mlflow/"
+          - "--host"
+          - "0.0.0.0"
+          - "--port"
+          - "5000"
+          - "--serve-artifacts"
+
+        env:
+        - name: MLFLOW_S3_ENDPOINT_URL
+          value: "http://minio-service.default.svc.cluster.local:9000"
+        - name: AWS_ACCESS_KEY_ID
+          value: "minioadmin"
+        - name: AWS_SECRET_ACCESS_KEY
+          value: "minioadmin"
+        - name: MLFLOW_SERVER_HOSTS
+          value: "*"
+        - name: MLFLOW_SERVER_DISABLE_HOST_CHECK
+          value: "true"
+        ports:
+        - containerPort: 5000
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow-service
+spec:
+  selector:
+    app: mlflow
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+
