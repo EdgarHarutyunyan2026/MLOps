@@ -30,24 +30,6 @@ for log in logs:
     # Добавляем в массив
     requests.append([time_ms, size_kb, status_code])
 
-print(requests)
-
-# Выводим результат
-# print("Создан массив из", len(requests), "запросов:")
-# print()
-# print("Первые 10 запросов:")
-# for i, req in enumerate(requests[:10], 1):
-#     print(f"{i}. {req}")
-
-# print()
-# print("Последние 5 запросов:")
-# for i, req in enumerate(requests[-5:], len(requests)-4):
-#     print(f"{i}. {req}")
-
-# print()
-# print("Весь массив:")
-# print(requests)
-
 
 # Преобразуем в NumPy массив
 requests_array = np.array(requests)
@@ -69,17 +51,7 @@ print(f"Процент ошибок: {error_percent:.2f}%")
 
 
 
-
-
-
-
-#################
-
-print("---------------------------------------")
-
-# У нас есть requests_array из предыдущего кода
-
-# 1. Топ-5 самых медленных запросов
+# Топ-5 самых медленных запросов
 times = requests_array[:, 0]  # Берём столбец времени
 top5_indices = np.argsort(times)[-5:]  # Индексы 5 самых больших времён
 top5_slowest = requests_array[top5_indices]  # Получаем сами запросы
@@ -89,7 +61,7 @@ for i, req in enumerate(top5_slowest[::-1], 1):  # Переворачиваем 
     print(f"{i}. Время: {req[0]} мс, Размер: {req[1]} кб, Статус: {req[2]}")
 print()
 
-# 2. Фильтр только успешных запросов (200-299)
+#  Фильтр только успешных запросов (200-299)
 statuses = requests_array[:, 2]
 successful_mask = (statuses >= 200) & (statuses < 300)  # Маска True/False
 successful_requests = requests_array[successful_mask]  # Только успешные
@@ -97,7 +69,7 @@ successful_requests = requests_array[successful_mask]  # Только успеш
 print(f"Успешных запросов: {len(successful_requests)} из {len(requests_array)}")
 print()
 
-# 3. Clip - заменить времена > 1000 мс на 1000
+#  Clip - заменить времена > 1000 мс на 1000
 times_clipped = np.clip(requests_array[:, 0], 0, 1000)  # Ограничиваем от 0 до 1000
 requests_clipped = requests_array.copy()
 requests_clipped[:, 0] = times_clipped
@@ -107,7 +79,7 @@ print(f"Было максимальное время: {np.max(requests_array[:, 
 print(f"Стало максимальное время: {np.max(requests_clipped[:, 0])} мс")
 print()
 
-# 4. Разбить на батчи по 100 и найти среднее для каждого батча
+#  Разбить на батчи по 100 и найти среднее для каждого батча
 # Если запросов меньше 100, делаем один батч
 if len(requests_array) >= 100:
     # Обрезаем до кратного 100

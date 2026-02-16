@@ -6,17 +6,7 @@ matplotlib.use('TkAgg')
 
 import matplotlib.pyplot as plt
 
-
-# x = np.array([1, 1, 5, 5, 1])
-# y = np.array([1, 5, 5, 1, 1])
-
-
-y = np.arange(0,5,1)
-x = np.array([a*a for a in y])
-
-y2 = [0,1,2,3]
-x2 = [i+1 for i in y2]
-
+# ------- plot() -------
 
 
 # plt.plot() — СОЗДАЁТ линию на графике
@@ -27,18 +17,55 @@ x2 = [i+1 for i in y2]
 #   -- → пунктирная линия
 #
 # Возвращает СПИСОК объектов Line2D
-lines = plt.plot(x,y,'r--')
-plt.plot(x2,y2,'m:s')
-# plt.plot(x,y, "--")
-# plt.plot(x2,y2,"-.")
-
-# plt.setp() — МЕНЯЕТ СВОЙСТВА уже созданного объекта
-# НЕ рисует, а только настраивает
-#
-# lines[0] — первый объект Line2D из списка, который вернул plt.plot()
-plt.setp(lines[0],linestyle="--" , marker = 's', markerfacecolor = 'b', linewidth = 4)
 
 
+# x = np.array([4, 5, 2, 7])
+# y = np.array([1, 5, 3, 8 ])
+# plt.plot(x,y,'g--')
 
-plt.grid()
-plt.show()
+
+# ------- grid() -------
+
+# plt.grid() включить сетку
+# plt.grid(False) - выключить
+# plt.grid()
+
+# plt.show()
+
+
+# ------- setp() -------
+
+# plt.setp позволяет изменять свойства объектов matplotlib после их создания
+# В данном случае мы меняем
+# linestyle       = "--",       стиль линии:
+# color           = "green",    цвет линии:
+# marker          = "s",        маркер
+# markerfacecolor = "w",        цвет заливки маркера
+# linewidth       =  5          толщина линии
+
+
+# y = np.arange(0,5,1)
+# x = np.array([a*a for a in y])
+
+# x1 = np.arange(5,15,2)
+# y1 = np.arange(1,10,2)
+
+# lines = plt.plot(x,y, "o--b" , x1 ,y1 ,"s-.r")
+# plt.setp(lines[1], linestyle = "--", color='green' , marker = 's', markerfacecolor = 'w' , linewidth = 5    )
+
+# plt.show()
+
+# ------- fill_between() -------
+
+# plt.fill_between() заливает область между линией
+
+# x = np.arange(-2*np.pi, 2*np.pi, 0.1)
+# y = np.cos(x)
+
+# plt.plot(x,y)
+# plt.fill_between(x,y)
+# plt.fill_between(x,y,where=(y > 0), color = 'r' , alpha=1)
+# plt.fill_between(x,y,where=(x < 0), color = 'r' , alpha=0.5)
+
+# plt.grid()
+# plt.show()

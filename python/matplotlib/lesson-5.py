@@ -1,28 +1,56 @@
 import matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.ticker import NullFormatter, FormatStrFormatter,FuncFormatter,ScalarFormatter
+
+# Логарифмический масштаб у координатных осей
+
+# ------- semilogy / x -------
+# semilogy — функция matplotlib для построения графика с логарифмической шкалой по оси Y
+# - Ось X остаётся линейной, ось Y отображается в логарифмическом масштабе
+# - Полезно, когда значения Y сильно различаются или растут экспоненциально
+# - Данные при этом НЕ меняются, меняется только масштаб оси Y
+
+# fig = plt.figure(figsize=(7,4))
+# ax = fig.add_subplot()
+
+# x = np.arange(-10*np.pi , 10*np.pi , 0.5)
+# ax.plot(x,np.sinc(x) * np.exp(-np.abs(x/10)))
+# # ax.semilogy(x,np.sinc(x) * np.exp(-np.abs(x/10)))
+
+# ax.grid()
+# plt.show()
 
 
-# def formatoy(x,pos):
-#     return f"[{x}]" if x < 0 else f"({x})" 
+# ------- set_yscale -------
+# set_yscale — метод оси (Axis) в matplotlib для установки масштаба оси Y
+# - Позволяет выбрать тип шкалы для оси Y: 'linear' (линейная), 'log' (логарифмическая), 'symlog' (симметричная логарифмическая) и др.
+# - Меняет только отображение оси, данные графика остаются неизменными
 
 
-fig = plt.figure(figsize=(7,4))
-ax = fig.add_subplot()
-x = np.arange(-np.pi/2,np.pi,0.1)
+# fig = plt.figure(figsize=(7,4))
+# ax = fig.add_subplot()
 
-ax.plot(x,np.sin(x) * 1e5)
+# x = np.arange(-10*np.pi , 10*np.pi , 0.1)
+# ax.plot(x,np.sinc(x) * np.exp(-np.abs(x/10)))
+# # ax.set_yscale('log',base = 10,subs=[2,5,7] )
+# # ax.set_xscale('log')
 
-# ax.set_xticklabels([1,-1])
-# ax.set_yticklabels([])
+# ax.set_xscale('symlog',linthresh=2)
 
-# ax.xaxis.set_major_formatter(NullFormatter())
-# ax.yaxis.set_major_formatter(FormatStrFormatter("y = %.3f"))
-# ax.yaxis.set_major_formatter(FuncFormatter(formatoy))
-
-# ax.yaxis.set_major_formatter(ScalarFormatter)
+# ax.grid()
+# plt.show()
 
 
-ax.grid()
-plt.show()
+
+# ------- loglog -------
+# ax.loglog — метод matplotlib для построения графика с логарифмическими шкалами по обеим осям (X и Y)
+# - Ось X и ось Y отображаются в логарифмическом масштабе
+
+# fig = plt.figure(figsize=(7,4))
+# ax = fig.add_subplot()
+
+# x = np.arange(-10*np.pi , 10*np.pi , 0.1)
+# ax.loglog(x,np.sinc(x) * np.exp(-np.abs(x/10)))
+
+# ax.grid()
+# plt.show()

@@ -40,11 +40,7 @@ for log in logs:
     requests.append([time_ms, size_kb, status_code])
     dates.append(dt)
 
-# print("------------requests--------------")
-# print(requests )
-# print("-----------dates-------------")
-# print(dates)
-# Преобразуем в NumPy массив
+
 requests_array = np.array(requests)
 dates_array = np.array(dates)
 
