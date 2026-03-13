@@ -30,4 +30,5 @@ def subtract(row):
 
 
 result = count_df.apply(subtract,axis='columns')
+# print(result['first_name'].value_counts())
 print(result)

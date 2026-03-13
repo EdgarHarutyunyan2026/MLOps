@@ -5,7 +5,7 @@ ages = [25,30,27]
 
 series_with_name  = pd.Series(ages,index=names)
 
-#print(series_with_name)
+# print(series_with_name)
 
 
 data = {
@@ -18,7 +18,7 @@ dataframe = pd.DataFrame(
     index=["Produc A","Product B"]
 )
 
-# print(dataframe)
+print(dataframe)
 
 data = [20,30,40]
 series = pd.Series(
@@ -27,5 +27,5 @@ series = pd.Series(
     name="Prosuct"  
 )
 
-print(series)
-print(series.name)
+# print(series)
+# print(series.name)
