@@ -3,10 +3,11 @@ import torch.nn as nn
 import torch.optim as optim
 import torchvision
 import torchvision.transforms as transforms
+import matplotlib.pyplot as plt
 
-# -----------------------------
-# 1 Загружаем датасет MNIST
-# -----------------------------
+# ----------------------------------
+# 1 Загрузка датасета MNIST
+# ----------------------------------
 
 transform = transforms.ToTensor()
 
@@ -23,9 +24,9 @@ train_loader = torch.utils.data.DataLoader(
     shuffle=True
 )
 
-# -----------------------------
-# 2 Создаём нейросеть
-# -----------------------------
+# ----------------------------------
+# 2 Создание нейросети
+# ----------------------------------
 
 model = nn.Sequential(
 
@@ -37,60 +38,49 @@ model = nn.Sequential(
     nn.Linear(128,10)
 )
 
-# -----------------------------
+# ----------------------------------
 # 3 Функция ошибки
-# -----------------------------
+# ----------------------------------
 
 loss_fn = nn.CrossEntropyLoss()
 
-# -----------------------------
+# ----------------------------------
 # 4 Оптимизатор
-# -----------------------------
+# ----------------------------------
 
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-# -----------------------------
-# 5 Обучение
-# -----------------------------
+# ----------------------------------
+# 5 Обучение нейросети
+# ----------------------------------
 
 for epoch in range(5):
 
     for images, labels in train_loader:
 
-        # forward
+        # forward pass
         outputs = model(images)
 
-        # loss
+        # считаем loss
         loss = loss_fn(outputs, labels)
 
-        # очистка градиентов
+        # очищаем старые градиенты
         optimizer.zero_grad()
 
         # backpropagation
         loss.backward()
 
-        # обновление весов
+        # обновляем веса
         optimizer.step()
 
     print("epoch:", epoch, "loss:", loss.item())
 
-# -----------------------------
-# 6 Тест
-# -----------------------------
 
-test_image = train_dataset[1][0]
+# ----------------------------------
+# 6 Тест модели
+# ----------------------------------
 
-with torch.no_grad():
-    prediction = model(test_image.unsqueeze(0))
-
-digit = torch.argmax(prediction)
-
-print("Predicted digit:", digit.item())
-
-
-import matplotlib.pyplot as plt
-
-image, label = train_dataset[1]
+image, label = train_dataset[88]
 
 # показываем картинку
 plt.imshow(image.squeeze(), cmap="gray")
@@ -99,6 +89,7 @@ plt.show()
 
 # prediction
 with torch.no_grad():
+
     prediction = model(image.unsqueeze(0))
 
 predicted_digit = torch.argmax(prediction)

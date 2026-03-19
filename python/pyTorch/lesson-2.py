@@ -52,7 +52,7 @@ for epoch in range(2000):
         print("loss:", loss.item())
 
 
-x_test = torch.tensor([[10.0,7.0]])
+x_test = torch.tensor([[12.0,7.0]])
 
 with torch.no_grad():
     prediction = model(x_test)
